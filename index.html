@@ -185,6 +185,7 @@ a{color:var(--teal)}
 #gate .rm{display:flex;gap:8px;align-items:center;font-weight:400;font-size:13px;margin:0 0 12px;color:var(--grey)}
 #gate .rm input{width:auto;margin:0}
 #gate #gate-err{color:var(--alert);margin-top:10px;min-height:20px}
+.sitolk{text-decoration:none;display:inline-flex;align-items:center;min-height:36px;margin-right:auto}@media (max-width:640px){.sitolk{min-height:44px;width:100%;justify-content:center}}
 </style>
 </head>
 <body>
@@ -204,6 +205,7 @@ a{color:var(--teal)}
     <button role="tab" id="tab-tasks" aria-selected="false" aria-controls="p-tasks">Tasks</button>
     <button role="tab" id="tab-assets" aria-selected="false" aria-controls="p-assets">Assets</button>
   </nav>
+    <a class="btn sitolk" href="sito/">Anteprima dei due siti →</a>
     <div class="tools"><label for="gf">Fase</label><select class="gsel" id="gf" aria-label="Filtra per fase"><option value="all">Tutte le fasi</option></select><label for="sf">Stato</label><select class="gsel" id="sf" aria-label="Filtra per stato"></select></div>
   </div>
   <section id="p-roadmap" role="tabpanel" aria-labelledby="tab-roadmap">
