@@ -30,7 +30,7 @@ async function apri(plain) {
   $('b').disabled = true; $('b').textContent = 'Carico l’anteprima…';
   const pre = new TextEncoder().encode('sito-v1:'), u = new Uint8Array(pre.length + plain.length); u.set(pre); u.set(plain, pre.length);
   const k = await crypto.subtle.importKey('raw', await crypto.subtle.digest('SHA-256', u), 'AES-GCM', false, ['decrypt']);
-  const r = await fetch('sito.bin?v=90de29b0da'); if (!r.ok) throw new Error('rete'); const tot = +r.headers.get('content-length') || 0, rd = r.body.getReader(), pz = []; let n = 0;
+  const r = await fetch('sito.bin?v=dc8ca16985'); if (!r.ok) throw new Error('rete'); const tot = +r.headers.get('content-length') || 0, rd = r.body.getReader(), pz = []; let n = 0;
   for (;;) { const {done, value} = await rd.read(); if (done) break; pz.push(value); n += value.length; if (tot) $('b').textContent = `Carico l’anteprima… ${Math.min(99, Math.round(n / tot * 100))}%`; }
   const c = new Uint8Array(await new Blob(pz).arrayBuffer()), h = new TextDecoder().decode(await gunz(await crypto.subtle.decrypt({name: 'AES-GCM', iv: c.subarray(0, 12)}, k, c.subarray(12))));
   document.open(); document.write(h); document.close();
